@@ -12,7 +12,11 @@ I built Technical Recruiting Partner to help recruiters translate a hiring brief
 
 ## AI Recruiting Workflow
 
-![Six stages from role calibration and talent mapping to evidence review, outreach drafts, recruiting tracking, and daily record sync. Recruiter feedback can revise the role or search map. Daily sync refreshes the same tracker.](./assets/ai-recruiting-workflow.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/workflow-editorial-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/workflow-editorial-light.png">
+  <img src="./assets/workflow-editorial-light.png" alt="Six recruiting stages arranged in two phases. First calibrate the role, map talent pools, and verify evidence, with feedback to the role and map. After recruiter selection, draft outreach, track progress, and sync records back to the same tracker." width="820">
+</picture>
 
 The recruiter confirms the brief and mapping direction, selects candidates after reviewing the evidence, and reviews outreach drafts before sending.
 
@@ -35,7 +39,9 @@ flowchart TD
     leads -.->|Refine the map with evidence| strategy
     strategy -.->|Revisit the role if needed| brief
     leads -->|Recruiter selects candidates| outreach
-    outreach -->|Recruiter reviews and sends| tracking
+    outreach -->|Log the draft| tracking
+    outreach -.->|Human review| send["Recruiter sends"]
+    send -->|Log confirmed outreach| tracking
     tracking -->|Authorized daily sync| sync
     sync -.->|Refresh the same tracker| tracking
 ```
