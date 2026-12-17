@@ -1,0 +1,33 @@
+flowchart TD
+    input(["Hiring brief or Boolean query"])
+    sources["Public evidence: lab pages, papers, GitHub"]
+    brief["01 · Role calibration"]
+    mapping["02 · Talent mapping"]
+    evidence["03 · Evidence review"]
+    selection{"Recruiter selects candidates"}
+    drafts["04 · Outreach drafts"]
+    sending["Recruiter reviews and sends"]
+    tracker["05 · Recruiting tracker"]
+    sync["06 · Daily record sync"]
+
+    input --> brief
+    brief -->|Confirm requirements| mapping
+    sources --> mapping
+    sources --> evidence
+    mapping -->|Confirm search direction| evidence
+    evidence -.->|Refine the map| mapping
+    mapping -.->|Revisit requirements| brief
+    evidence --> selection --> drafts
+    drafts -->|Record drafts| tracker
+    drafts -.-> sending
+    sending -->|Record confirmed outreach| tracker
+    tracker -->|Authorized schedule| sync
+    sync -.->|Records only| tracker
+
+    classDef stage fill:#122236,stroke:#547f98,color:#eef6ff,stroke-width:1px;
+    classDef decision fill:#153633,stroke:#73b9ae,color:#ecfbf6,stroke-width:1px;
+    classDef source fill:#1c3046,stroke:#738ba5,color:#eef6ff,stroke-width:1px;
+    class brief,mapping,evidence,drafts,tracker,sync stage;
+    class selection,sending decision;
+    class input,sources source;
+    linkStyle default stroke:#7197ae,stroke-width:1.3px;
