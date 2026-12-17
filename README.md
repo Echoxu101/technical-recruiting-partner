@@ -12,11 +12,9 @@ I built Technical Recruiting Partner to help recruiters translate a hiring brief
 
 ## AI Recruiting Workflow
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/workflow-system-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/workflow-system-light.png">
-  <img src="./assets/workflow-system-light.png" alt="Recruiting workflow with two lanes. Calibrate a role, map talent with public lab pages, papers, and GitHub, and verify the evidence. The recruiter can refine the search or select candidates. Then prepare outreach for human review, track progress, and sync authorized records to the same tracker." width="1120">
-</picture>
+![Circuit Orbit diagram of the AI recruiting workflow. Six stages surround a human review checkpoint, from hiring brief and evidence-backed leads to outreach drafts, a shared tracker, and daily record updates.](./assets/technical-recruiting-partner.svg)
+
+[Motion version](./assets/technical-recruiting-partner-motion.svg) · [High-resolution PNG](./assets/technical-recruiting-partner.png)
 
 ### What each stage produces
 
