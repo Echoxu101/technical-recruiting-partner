@@ -1,12 +1,23 @@
 # Technical Recruiting Partner
 
-**An AI-powered workflow for technical sourcing, candidate verification, outreach preparation, and recruiting operations.**
+**An AI-powered recruiting workflow for role calibration, talent mapping, evidence-based sourcing, and outreach preparation.**
 
-Technical recruiting often starts with a job title, even when the right candidates describe their work differently. I built Technical Recruiting Partner to turn a hiring brief into a search plan and a shortlist backed by public evidence, so recruiters can explain why each person may fit the role.
+I built Technical Recruiting Partner to help recruiters translate a hiring brief into a technical search they can test and refine. It turns public evidence into a shortlist the recruiter can review, then supports personalized outreach drafts and follow-up across roles.
+
+## How it improves the search
+
+- **Calibrate the role and refine the talent map.** Separate must-haves from preferences, then explore alternative job titles, teams, labs, and engineering backgrounds. At each review, the recruiter can sharpen a requirement, explore an adjacent talent pool, or advance the shortlist.
+- **Discover talent through public research and open source.** Follow university and lab pages, research papers, and public GitHub repositories and contributions. This surfaces engineers and researchers through the work they publish, build, and maintain.
+- **Verify each lead with evidence.** Link fit claims to attributable work and flag what still needs verification. Keep confidence in the evidence separate from the candidate’s fit for the role, so the recruiter can see how much weight to give each match.
 
 ## AI Recruiting Workflow
 
-Start with a job description, hiring requirements, or a Boolean search query. The recruiter confirms the brief and search strategy, selects candidates, and reviews the drafts before sending.
+![Six stages from role calibration and talent mapping to evidence review, outreach drafts, recruiting tracking, and daily record sync. Recruiter feedback can revise the role or search map. Daily sync refreshes the same tracker.](./assets/ai-recruiting-workflow.png)
+
+The recruiter confirms the brief and mapping direction, selects candidates after reviewing the evidence, and reviews outreach drafts before sending.
+
+<details>
+<summary>View the six-stage Mermaid workflow and outputs</summary>
 
 ```mermaid
 flowchart TD
@@ -19,30 +30,29 @@ flowchart TD
     sync["06 · Daily Record Sync"]
 
     input --> brief
-    brief -->|Confirm the brief| strategy
-    strategy -->|Confirm the search direction| leads
-    leads -->|Select candidates| outreach
+    brief -->|Confirm requirements| strategy
+    strategy -->|Confirm the mapping direction| leads
+    leads -.->|Refine the map with evidence| strategy
+    strategy -.->|Revisit the role if needed| brief
+    leads -->|Recruiter selects candidates| outreach
     outreach -->|Recruiter reviews and sends| tracking
     tracking -->|Authorized daily sync| sync
     sync -.->|Refresh the same tracker| tracking
-
-    classDef stage fill:#102635,stroke:#438c91,color:#f2fbfc,stroke-width:1.5px;
-    class brief,strategy,leads,outreach,tracking,sync stage;
 ```
 
-| Stage | What happens |
+| Stage | What the recruiter gets |
 | --- | --- |
-| **01 · Talent Search Brief** | Analyze the role and define a target profile. Separate must-haves from preferences. |
-| **02 · Sourcing Strategy** | Identify target companies and teams, adjacent titles, public sources, and search queries. |
-| **03 · Verified Leads** | Find, verify, and prioritize candidates using attributable public evidence. Flag gaps for review. |
-| **04 · Personalized Outreach** | Prepare individual Outlook drafts for recruiter-selected candidates, grounded in verified work. |
-| **05 · Cumulative Tracking** | Maintain one Excel tracker across roles for drafts, outreach, replies, and follow-up status. |
-| **06 · Daily Record Sync** | Reconcile authorized email activity and recruiting status, then update the same tracker. |
+| **01 · Talent Search Brief** | A target profile with technical must-haves, preferences, and trade-offs to confirm. |
+| **02 · Sourcing Strategy** | A talent map covering target and adjacent roles, teams, companies, labs, and open-source communities. |
+| **03 · Verified Leads** | A prioritized shortlist with public evidence, reasons for fit, and gaps to verify. |
+| **04 · Personalized Outreach** | Individual Outlook drafts grounded in each selected candidate’s verified work. |
+| **05 · Cumulative Tracking** | One Excel tracker across roles, with draft, outreach, reply, and follow-up status. |
+| **06 · Daily Record Sync** | Authorized reconciliation of email activity and recruiting status back into the same tracker. |
 
-Drafts and confirmed sends are recorded separately. Daily sync updates recruiting records.
+</details>
 
 ## Example
 
-For a hypothetical LLVM backend role, searching by title alone might miss a performance engineer. Public contributions to LLVM code generation give the recruiter a concrete reason to review that person’s fit.
+For a hypothetical LLVM backend search, calibrate whether code generation is the core requirement. The talent map can then include compiler teams, performance engineering groups, and relevant open-source projects. A public LLVM contribution that shows backend code-generation work gives the recruiter evidence to assess a candidate with a different title and decide whether to expand that talent pool.
 
 [See the portfolio case study →](https://github.com/Echoxu101/Echoxu101/blob/main/projects/technical-recruiting-partner.md)
