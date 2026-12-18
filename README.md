@@ -12,9 +12,13 @@ I built Technical Recruiting Partner to help recruiters translate a hiring brief
 
 ## AI Recruiting Workflow
 
-![Circuit Orbit diagram of the AI recruiting workflow. Six stages surround a human review checkpoint, from hiring brief and evidence-backed leads to outreach drafts, a shared tracker, and daily record updates.](./assets/technical-recruiting-partner.png)
+### Project Board
 
-[Motion version](./assets/technical-recruiting-partner-motion.svg) · [High-resolution PNG](./assets/technical-recruiting-partner.png) · [Static SVG](./assets/technical-recruiting-partner.svg)
+![Project board for the GPU Profiling Engineer demo](./assets/GPU-Profiling-Engineer-Demo-01-Project-Board.webp)
+
+### Lead Review
+
+![Lead review for the GPU Profiling Engineer demo, showing search coverage, duplicates, and evidence gaps](./assets/GPU-Profiling-Engineer-Demo-02-Lead-Review.webp)
 
 ### What each stage produces
 
